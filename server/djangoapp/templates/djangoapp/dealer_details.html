@@ -2,17 +2,62 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Dealership Review</title>
+    <title>Dealer Reviews</title>
     {% load static %}
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 </head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="{% url 'djangoapp:index' %}">Best Cars</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item"><a class="nav-link" href="{% url 'djangoapp:about' %}">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'djangoapp:contact' %}">Contact</a></li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                {% if user.is_authenticated %}
+                    <li class="nav-item"><span class="navbar-text mr-3">Welcome, {{ user.first_name }}</span></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'djangoapp:logout' %}">Logout</a></li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'djangoapp:registration' %}">Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
 
-    <body>
+    <div class="container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Dealer Reviews</h2>
+            {% if user.is_authenticated %}
+                <a href="{% url 'djangoapp:add_review' dealer_id %}" class="btn btn-primary">Add Review</a>
+            {% else %}
+                <span class="text-muted">Login to add a review</span>
+            {% endif %}
+        </div>
 
-    <!--Add a nav bar here -->
-
-    <!-- Add reviews as cards -->
-
-    </body>
-
+        <div class="row">
+            {% for review in reviews %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ review.name }}</h5>
+                        <p class="card-text">{{ review.review }}</p>
+                        {% if review.purchase %}
+                            <p class="card-text"><small class="text-muted">Purchased: {{ review.car_make }} {{ review.car_model }} ({{ review.car_year }}) on {{ review.purchase_date }}</small></p>
+                        {% endif %}
+                        <span class="badge
+                            {% if review.sentiment == 'positive' %}badge-success
+                            {% elif review.sentiment == 'negative' %}badge-danger
+                            {% else %}badge-secondary{% endif %}">
+                            {{ review.sentiment|default:"neutral"|title }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12"><p>No reviews yet. Be the first to review!</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
 </html>

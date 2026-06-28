@@ -2,15 +2,51 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <title>Add Review</title>
     {% load static %}
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/css/bootstrap-datepicker.css" rel="stylesheet">
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.5.0/js/bootstrap-datepicker.js"></script>
-
 </head>
-    <body>
-    <!--Add review form here -->
-    </body>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="{% url 'djangoapp:index' %}">Best Cars</a>
+    </nav>
+
+    <div class="container mt-4">
+        <h2>Add a Review</h2>
+        <form action="{% url 'djangoapp:add_review' dealer_id %}" method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Review</label>
+                <textarea name="content" class="form-control" rows="4" required></textarea>
+            </div>
+            <div class="form-group form-check">
+                <input type="checkbox" name="purchasecheck" class="form-check-input" id="purchaseCheck">
+                <label class="form-check-label" for="purchaseCheck">Did you purchase a car?</label>
+            </div>
+            <div class="form-group">
+                <label>Purchase Date</label>
+                <input type="text" name="purchasedate" class="form-control datepicker" placeholder="MM/DD/YYYY">
+            </div>
+            <div class="form-group">
+                <label>Car Purchased</label>
+                <select name="car" class="form-control">
+                    <option value="">-- Select a car --</option>
+                    {% for car in cars %}
+                    <option value="{{ car }}">{{ car }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+            <a href="{% url 'djangoapp:dealer_details' dealer_id %}" class="btn btn-secondary ml-2">Cancel</a>
+        </form>
+    </div>
+
+    <script>
+        $('.datepicker').datepicker();
+    </script>
+</body>
 </html>
